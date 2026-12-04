@@ -67,7 +67,13 @@
         <div class="close-info" (click) ="closeInfo()"> <p><strong>OK</strong></p></div>
       </div>
     </div>
-    <p>{{ shippingCost === null ? 'Enter shipping address' : (shippingCost | currency) }}</p>
+<!--    <p>{{ shippingCost === null ? 'Enter shipping address' : (shippingCost | currency) }}</p>-->
+    <p>
+      {{ shippingCost === null
+      ? 'Enter shipping address'
+      : (shippingCost === 0 ? 'FREE' : (shippingCost | currency))
+      }}
+    </p>
   </div>
 
     <div class="modal-overlay" [class.hidden]="!isModalOpen" (click)="closeInfo()"></div>
