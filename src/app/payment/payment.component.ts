@@ -735,11 +735,11 @@ console.time("Address Validation and Shipping");
 
               // If NO framed items, cut shipping in half
               if (!this.cartItems.some(item => /frame/i.test(item.optionSubtitle))) {
-                shippingCost = 0;
+//                 shippingCost = 0;
 
                 //DEC 4 CHANGES, uncomment this to return to normal functionality
-//                 shippingCost = shippingCost * 0.5;
-//                 shippingCost = Number(shippingCost.toFixed(2));
+                shippingCost = shippingCost * 0.5;
+                shippingCost = Number(shippingCost.toFixed(2));
               }
 
               this.shippingCost = shippingCost; // Set the shipping cost
